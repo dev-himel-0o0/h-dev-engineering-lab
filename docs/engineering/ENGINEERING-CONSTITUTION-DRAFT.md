@@ -1,6 +1,6 @@
 # Engineering Constitution — Himel Engineering Lab
 
-> Draft principles for review and adoption through Spec Kit's constitution workflow. These are engineering rules, not a replacement for the product requirements.
+> **Historical document:** This original draft is superseded by `.specify/memory/constitution.md`, the authoritative engineering constitution (version 1.0.0, ratified 2026-12-18). It is retained for historical reference only; do not use it as active engineering instructions.
 
 ## 1. Evidence before claims
 

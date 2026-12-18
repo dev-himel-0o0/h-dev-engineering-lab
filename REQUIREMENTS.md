@@ -4,9 +4,11 @@
 
 ## Priority definitions
 
-- **P0 — Mandatory:** required by the assignment or essential for a valid submission.
+- **P0 — Mandatory:** required by the assignment, constitution, or essential for a valid submission; release-blocking.
 - **P1 — Important:** strengthens credibility, usability, or quality.
 - **P2 — Optional:** useful polish that must not delay mandatory work.
+
+Accessibility (`A11Y-001`), automated verification (`QA-001`), content verification (`QA-002`), and performance (`PERF-001`) are P0 release-blocking requirements.
 
 ## 1. Navigation
 
@@ -97,24 +99,33 @@
 - Initial candidates: OpenCode Efficient Agent, Web Dev, Remove Console Log, and dev-xcg.
 
 ### PROJ-002 — Dedicated project detail pages (P0)
-Each featured project page includes:
+Each featured project detail page includes:
 - Project name.
+- Intended users and purpose.
 - Main technology stack.
 - Brief description and problem being solved.
 - Himel's contribution and role.
-- Live project link where available.
-- Public GitHub repository link where appropriate.
-- Genuine development challenges and how they were addressed.
-- Potential improvements and future plans.
+- How the solution works, including its core architecture or implementation approach.
+- Important engineering decisions and trade-offs.
+- Genuine project screenshots or other project media.
+- Live project link and public GitHub repository link, where available.
+- Real engineering challenges and how they were addressed.
+- Known limitations.
+- Future improvements and plans.
+- Verifiable adoption or outcome metrics with source, exact metric label, and measurement period; omit metrics without this evidence.
+- Never invent metrics, screenshots, customers, or project outcomes.
+
+**Acceptance:** Every featured project detail page explains how the solution works, its core architecture or implementation approach, and its important engineering decisions and trade-offs.
 
 ### PROJ-003 — Project evidence integrity (P0)
 - Use actual repository documentation, product pages, screenshots, and links.
 - Distinguish user-reported metrics from independently verified metrics.
-- Include source, exact metric label, and measurement period for metrics where available.
-- Never fabricate a live link, user count, testimonial, project role, or impact claim.
+- Require every published metric to include its source, exact metric label, and measurement period; omit unsupported metrics.
+- Never fabricate a live link, metric, screenshot, customer, testimonial, project role, or impact claim.
 - Do not present npm install/download counts as unique users or active users.
+- Label npm figures as user-reported peak weekly npm installs unless analytics evidence is added.
 
-**Acceptance:** Every project card opens the correct detail page; every external link is tested; claims are traceable to evidence or explicitly labelled as user-provided.
+**Acceptance:** Every project card opens the correct detail page with all fields above; every external link is tested; every claim and metric is traceable to evidence or explicitly labelled as user-provided, or is omitted.
 
 ## 9. Contact
 
@@ -145,13 +156,19 @@ Each featured project page includes:
 - Ensure readable typography, spacing, color contrast, and touch targets.
 - Avoid horizontal overflow and layout breakage.
 
-### A11Y-001 — Accessibility baseline (P1)
-- Semantic headings and landmarks.
-- Keyboard-accessible navigation and controls.
-- Visible focus states.
+### A11Y-001 — Accessibility baseline (P0, release-blocking)
+- Target WCAG 2.2 AA.
+- Normal text contrast >= 4.5:1.
+- Large text contrast >= 3:1.
+- Pointer target size >= 24x24 CSS pixels, subject to applicable WCAG exceptions.
+- Semantic headings, landmarks, and accessible names.
+- Keyboard-accessible navigation and controls with visible focus states.
+- Reduced-motion support; essential content does not depend on animation.
 - Appropriate image alt text.
-- Reduced-motion support.
-- Captions or transcript for the video résumé.
+- Mandatory captions or a complete transcript for the video résumé.
+- Automated accessibility checks and manual keyboard review on representative pages and user-facing features.
+
+**Acceptance:** Automated accessibility checks pass for WCAG 2.2 AA criteria; manual keyboard review confirms navigation, focus visibility, and interactive controls; measured contrast ratios and pointer target sizes meet the criteria above or documented applicable WCAG exceptions; reduced-motion behavior is verified.
 
 ## 13. Differentiating section
 
@@ -169,7 +186,7 @@ Each featured project page includes:
 - Include designation.
 - Describe the work-related journey in approximately the first 30 seconds.
 - Explain key learning to date and future learning goals.
-- Provide captions or a transcript where possible.
+- Provide mandatory captions or a complete transcript for the video résumé.
 - Use a placeholder until the final recording is supplied.
 
 ## 15. Hosting and release
@@ -183,15 +200,37 @@ Each featured project page includes:
 
 ## 16. Quality gates
 
-### QA-001 — Automated verification (P1)
+### PERF-001 — Performance (P0, release-blocking)
+- Target Core Web Vitals:
+  - LCP <= 2.5 seconds.
+  - INP <= 200 milliseconds.
+  - CLS <= 0.1.
+- Use field data at the 75th percentile, separated by mobile and desktop, when sufficient data becomes available.
+- Until sufficient field data is available, require production-build lab measurements for representative pages and document the results.
+- Record JavaScript payload and dependency cost in the technical plan and track it in verification.
+
+**Acceptance:** Production-build lab measurements are run and documented before launch; 75th-percentile field data separated by mobile and desktop meets the Core Web Vitals targets when sufficient field data is available; JavaScript payload and dependency cost are recorded in the technical plan and reported in verification.
+
+### QA-001 — Automated verification (P0, release-blocking)
 - TypeScript typecheck.
 - Lint and formatting checks.
 - Production build.
 - Unit tests for non-trivial logic and content validation.
 - Playwright smoke tests for navigation, responsive layout, project details, stories, and contact actions.
-- Accessibility checks on representative pages.
+- Accessibility checks against WCAG 2.2 AA, including automated checks and manual keyboard review.
+- Performance verification using production-build lab measurements against the LCP, INP, and CLS targets, with documented JavaScript payload and dependency cost.
 
-### QA-002 — Content verification (P0)
-- Verify every date, employer, project name, technology, metric, and public link.
+### QA-002 — Content verification (P0, release-blocking)
+- Verify all public professional and personal claims against `CONTENT-INVENTORY.md`, `OPEN-QUESTIONS.md`, or recorded owner confirmation:
+  - Professional designation and employment dates.
+  - Employers and role titles.
+  - Responsibilities and achievements.
+  - Education.
+  - Project names and technology claims.
+  - Social and contact details.
+  - Personal stories and public claims.
+  - Metric labels, measurement periods, and evidence sources.
+- Confirm no confidential employer/client information or old contact information is published.
+- Require every public metric to have a source, exact label, and measurement period; omit unsupported metrics.
 - Confirm all placeholders are replaced or intentionally excluded before launch.
 - Confirm phone number and email are intended for public display.

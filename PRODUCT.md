@@ -65,7 +65,8 @@ Use the existing `h.dev-portfolio-v0` as a reference for its restrained monochro
 - Strong typography and considered spacing.
 - Motion should clarify hierarchy or provide feedback, never delay access to content.
 - The interface must remain useful and polished without animation.
-- Respect `prefers-reduced-motion`; maintain keyboard access and visible focus states.
+- Meet WCAG 2.2 AA accessibility requirements, including measured contrast ratios, pointer target sizes subject to applicable WCAG exceptions, keyboard access with visible focus states, and reduced-motion support.
+- Target Core Web Vitals LCP <= 2.5 seconds, INP <= 200 milliseconds, and CLS <= 0.1 using 75th-percentile field data by device when sufficient data is available, with documented production-build lab measurements before then.
 - Treat mobile and touch interactions as first-class surfaces.
 
 ### Voice
@@ -97,7 +98,7 @@ Use the existing `h.dev-portfolio-v0` as a reference for its restrained monochro
 5. **Projects:** at least three featured projects and an archive. Each featured project links to a dedicated case-study route.
 6. **Engineering Lab:** the signature section describing the personal software-factory workflow, specification-driven development, agent responsibilities and permissions, verification, review, and human-controlled releases. Clearly distinguish implemented capabilities from planned capabilities.
 7. **Stories:** at least two real-life stories based on actual experiences.
-8. **Video résumé:** embedded video of no more than two minutes, with captions or a transcript.
+8. **Video résumé:** embedded video of no more than two minutes, with captions or a complete transcript.
 9. **Contact:** email, phone (subject to final public-display approval), and verified social links.
 10. **Footer:** compact navigation, selected social links, and copyright.
 
@@ -106,16 +107,16 @@ Use the existing `h.dev-portfolio-v0` as a reference for its restrained monochro
 Every featured project detail page should include:
 
 - Project name and concise summary.
-- Problem and intended users.
+- Problem, purpose, and intended users.
 - Himel's role and contribution.
 - Main technology stack.
-- How the solution works and important engineering decisions.
+- How the solution works, including its core architecture or implementation approach, and important engineering decisions and trade-offs.
 - Genuine screenshots or other project media.
-- Live link, where available.
-- Public source repository, where appropriate.
+- Live link and public source repository link, where available.
 - Real development challenges and how they were addressed.
 - Known limitations, potential improvements, and future plans.
-- Adoption or outcome metrics with source, exact metric label, and measurement period.
+- Verifiable adoption or outcome metrics with source, exact metric label, and measurement period; omit metrics without this evidence.
+- Never invent metrics, screenshots, customers, or project outcomes.
 
 ## 8. Initial project selection
 
@@ -166,7 +167,9 @@ The final stack is approved in the technical planning stage after feature requir
 - At least three featured projects have complete, accurate detail pages.
 - All public contact, social, source, and live links are checked.
 - The site works on mobile, tablet, laptop, and desktop.
-- Keyboard navigation, visible focus, semantic structure, and reduced-motion behavior are verified.
+- Keyboard navigation, visible focus, semantic structure, WCAG 2.2 AA accessibility criteria, and reduced-motion behavior are verified.
 - Production build and automated checks pass.
+- Core Web Vitals targets are met using 75th-percentile field data by device when sufficient data is available; until then, production-build lab measurements and JavaScript payload/dependency cost are documented.
+- All public metrics include a source, exact label, and measurement period; unsupported metrics are omitted.
 - The production deployment is reachable and manually smoke-tested before submission.
 - A visitor can understand Himel's role, strongest evidence, and how to contact him without searching through the entire site.

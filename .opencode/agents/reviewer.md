@@ -11,6 +11,9 @@ permissions:
   - action: glob
     resource: "*"
     effect: allow
+  - action: external_directory
+    resource: "*"
+    effect: deny
   - action: read
     resource: "**/.env*"
     effect: deny

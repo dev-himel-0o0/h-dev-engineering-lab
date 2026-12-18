@@ -1,11 +1,13 @@
 # Phase 2 — Engineering Foundation Setup
 
+> **Status:** Phase 2 setup completed on 2026-12-18. The constitution is ratified at version 1.0.0. Verified tool versions at completion: OpenCode 2.5.1 and Spec Kit CLI 1.5.1. This document is retained as the setup and verification record; do not re-run initialization unless intentionally rebuilding the integration.
+
 > This guide prepares the repository for controlled AI-assisted development. It does not scaffold the website or choose the final application architecture.
 
 ## Prerequisites
 
 - Git installed and the local `himel-engineering-lab` clone up to date.
-- OpenCode installed (`opencode --version`). Himel previously reported OpenCode `v2.4.6`; confirm the local version before applying configuration.
+- OpenCode installed (`opencode --version`). The verified version at Phase 2 completion is OpenCode `v2.5.1`; re-confirm the local version before applying configuration.
 - `uv` available (`uv --version`). Spec Kit's current CLI installation requires Python 3.11+ and `uv` (or another supported installation method).
 
 ## 1. Preserve a clean baseline
@@ -118,6 +120,8 @@ In the OpenCode session, invoke the generated constitution command using the syn
 Use this request:
 
 > Read `docs/engineering/ENGINEERING-CONSTITUTION-DRAFT.md`, `AGENTS.md`, `PRODUCT.md`, and `REQUIREMENTS.md`. Create the project's Spec Kit constitution from these principles. Preserve the intent and constraints; do not invent additional product scope. Show the resulting constitution and summarize any interpretation choices before we accept it.
+
+> **Completed on 2026-12-18:** the constitution was created and ratified as version 1.0.0. The prompt above is retained as the original setup instruction.
 
 Review the result. Do not proceed to feature implementation yet.
 

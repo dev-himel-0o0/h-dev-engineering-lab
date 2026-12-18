@@ -1,6 +1,6 @@
 # Himel Engineering Lab — Project Documentation
 
-This bundle contains the approved product foundation and the next engineering milestone for `dev-himel-0o0/himel-engineering-lab`.
+This repository contains the approved product foundation and the engineering foundation for `dev-himel-0o0/himel-engineering-lab`.
 
 ## Phase 1 — Product foundation
 
@@ -12,14 +12,17 @@ This bundle contains the approved product foundation and the next engineering mi
 ## Phase 2 — Engineering foundation
 
 - `AGENTS.md` — persistent OpenCode project instructions.
-- `.opencode/agents/reviewer.md` — read-only reviewer subagent.
-- `docs/engineering/ENGINEERING-CONSTITUTION-DRAFT.md` — principles to adopt into Spec Kit.
+- `.opencode/agents/reviewer.md` — read-only reviewer subagent using OpenCode V2 permissions.
+- `.specify/memory/constitution.md` — ratified engineering constitution, version 1.0.0 (2026-12-18).
+- `docs/engineering/ENGINEERING-CONSTITUTION-DRAFT.md` — historical draft only; superseded by the ratified constitution.
 - `docs/engineering/AGENT-WORKFLOW.md` — controlled development lifecycle.
-- `docs/engineering/PHASE-2-SETUP.md` — step-by-step repository setup and verification.
+- `docs/engineering/PHASE-2-SETUP.md` — setup and verification record.
+- `.specify/` and `.opencode/commands/` — GitHub Spec Kit 1.5.1 OpenCode integration.
 
 ## Important status
 
-- These files are prepared for review and local integration. They have **not** been committed or pushed to GitHub.
-- No website application code has been generated.
-- Spec Kit command files and `.specify/` memory have not yet been generated. Follow `docs/engineering/PHASE-2-SETUP.md` in the local repository.
+- Phase 1 is committed. Phase 2 changes are uncommitted pending the owner's commit approval; nothing has been pushed.
+- The engineering constitution is ratified at version 1.0.0 (2026-12-18).
+- Spec Kit 1.5.1 is installed and the OpenCode integration is initialized; `specify check` reports ready.
+- No website application code has been generated, and Phase 3 has not started.
 - The final frontend stack remains provisional until the first technical plan.
