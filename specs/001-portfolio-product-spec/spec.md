@@ -6,6 +6,12 @@
 **Status**: Approved (owner-approved 2026-12-19)  
 **Input**: User description: "Define a complete, testable product specification for Shahadat Himel's personal engineering portfolio, preserving evidence integrity and the ratified engineering constitution."
 
+## Clarifications
+
+### Session 2026-12-19
+
+- Q: Should the portfolio use a single home page with anchored sections and dedicated detail pages, separate pages for each primary area, or a hybrid structure? → A: Option A — single home page with anchored sections for About, Experience, Skills, Projects, Engineering Lab, Stories, Video Résumé, and Contact; featured project case studies and individual stories have dedicated detail pages.
+
 ## User Scenarios & Testing
 
 > **Priority interpretation:** Story priorities indicate implementation sequencing and release criticality. P0 stories are release-blocking. P2 and P3 priorities describe implementation sequencing only; they do not make any mandatory requirement in `REQUIREMENTS.md` optional. Every mandatory requirement, including Stories and the Video Résumé, must be satisfied before final release regardless of story priority.
@@ -16,12 +22,12 @@ A recruiter or hiring manager wants to quickly understand who Shahadat Himel is,
 
 **Why this priority**: The primary product purpose is a credible professional portfolio. If visitors cannot identify Himel's role and contact route immediately, the portfolio fails its core purpose.
 
-**Independent Test**: Open the home page on desktop and mobile, confirm the hero, navigation, résumé action, social links, and contact routes are present and usable, then follow each route to verify the correct destination.
+**Independent Test**: Open the home page on desktop and mobile, confirm the hero, navigation, résumé action, social links, and contact routes are present and usable, follow each primary navigation link to verify the corresponding anchored home-page section is reached, and follow each link action to verify the correct destination.
 
 **Acceptance Scenarios**:
 
 1. **Given** a visitor opens the home page, **When** the hero is displayed, **Then** the professional designation **Full-Stack Software Engineer** is prominent and the introduction focuses on practical problem-solving, developer tools, full-stack engineering, and AI-native workflows.
-2. **Given** a visitor uses primary navigation, **When** they move to About, Experience, Skills, Projects, Engineering Lab, Stories, or Contact, **Then** the destination is reachable and the current page or active section is indicated where appropriate.
+2. **Given** a visitor uses primary navigation, **When** they select Home or move to About, Experience, Skills, Projects, Engineering Lab, Stories, or Contact, **Then** Home returns to the top of the single home page, the selected area's anchored section is reached, and the active navigation state is indicated where appropriate.
 3. **Given** a visitor activates the résumé action, **When** the final product is released, **Then** the approved current résumé opens or downloads without a dead or empty link. During the placeholder stage, the action is clearly identified as a placeholder.
 4. **Given** a visitor selects email or professional social links, **When** activated, **Then** the verified destination opens correctly. Phone contact is displayed only after public-display approval; old portfolio contact details never appear.
 5. **Given** a visitor uses the footer, **When** it is displayed, **Then** it provides compact navigation, selected verified social links, and copyright without excessive duplication.
@@ -34,13 +40,13 @@ A visitor wants to evaluate Himel's engineering ability through featured project
 
 **Why this priority**: Project evidence is the strongest proof of engineering capability and is required by the product requirements.
 
-**Independent Test**: From the Projects section, verify that featured projects were selected by the owner from the complete approved project inventory on the basis of genuine engineering evidence and owner approval; confirm that EventHive is absent from featured projects, the project archive, case studies, and related portfolio content; open every featured card, verify the corresponding detail page opens and refreshes directly, and confirm every required case-study field and evidence label is present.
+**Independent Test**: From the Projects section, verify that featured projects were selected by the owner from the complete approved project inventory on the basis of genuine engineering evidence and owner approval; confirm that EventHive is absent from featured projects, the project archive, case studies, and related portfolio content; open every featured card, verify the corresponding dedicated case-study page opens and refreshes directly, and confirm every required case-study field and evidence label is present.
 
 **Acceptance Scenarios**:
 
 1. **Given** a visitor views the Projects section, **When** featured projects are displayed, **Then** at least three featured project cards appear, selected by the owner from the complete approved project inventory in `CONTENT-INVENTORY.md` on the basis of genuine engineering evidence, each with project name, representative image or explicit image placeholder, concise summary, and a clear details action.
-2. **Given** a visitor selects a featured project card, **When** the detail page opens, **Then** it shows the project name, intended users and purpose, main technology stack, problem being solved, Himel's role and contribution, how the solution works including core architecture or implementation approach, important engineering decisions and trade-offs, genuine media or placeholders, available live and repository links, real challenges, known limitations, future plans, and verifiable outcome metrics where evidence exists.
-3. **Given** a visitor opens a project detail page directly or refreshes it, **When** the production site serves the route, **Then** the correct project detail page loads rather than an error or missing-content state.
+2. **Given** a visitor selects a featured project card, **When** the dedicated case-study page opens, **Then** it shows the project name, intended users and purpose, main technology stack, problem being solved, Himel's role and contribution, how the solution works including core architecture or implementation approach, important engineering decisions and trade-offs, genuine media or placeholders, available live and repository links, real challenges, known limitations, future plans, and verifiable outcome metrics where evidence exists.
+3. **Given** a visitor opens a featured project's dedicated case-study page directly or refreshes it, **When** the production site serves the route, **Then** the correct case-study page loads rather than an error or missing-content state.
 4. **Given** a project has no supported outcome metric, **When** the detail page is published, **Then** the unsupported metric is omitted rather than estimated, fabricated, or inferred.
 5. **Given** a visitor views the project archive, **When** additional documented projects are listed, **Then** each entry accurately reflects the available evidence and honest project status.
 6. **Given** a visitor views the portfolio, **When** featured projects, the project archive, case studies, and related portfolio content are checked, **Then** EventHive is absent from all of them.
@@ -108,14 +114,14 @@ A visitor wants to read at least two authentic, owner-approved stories or techni
 
 **Why this priority**: Stories add human credibility and are a mandatory final-release requirement. P2 describes implementation sequencing only: the section may be developed with placeholders before final content is available, but final release requires at least two genuine, owner-approved stories. Placeholders do not satisfy that requirement.
 
-**Independent Test**: During development, verify that any story placeholders are clearly labelled and not presented as factual stories. At final release, verify that at least two genuine, owner-approved stories are published, each grounded in real owner-confirmed experience, with no placeholder remaining as a substitute.
+**Independent Test**: During development, verify that any story placeholders are clearly labelled and not presented as factual stories. At final release, verify that at least two genuine, owner-approved stories are published on dedicated story pages, each grounded in real owner-confirmed experience, no placeholder remains as a substitute, and each story page loads correctly when visited directly or refreshed.
 
 **Acceptance Scenarios**:
 
-1. **Given** the product is in development and final stories have not yet been supplied, **When** Stories is displayed, **Then** at least two clearly labelled placeholders are present and none is presented as a finished factual story.
-2. **Given** the product is being prepared for final release, **When** Stories is verified, **Then** at least two genuine, owner-approved stories are published and no placeholder remains as a substitute for a required story.
+1. **Given** the product is in development and final stories have not yet been supplied, **When** the Stories section is displayed, **Then** at least two clearly labelled placeholders are present and none is presented as a finished factual story.
+2. **Given** the product is being prepared for final release, **When** the Stories section is verified, **Then** at least two genuine, owner-approved stories are published on dedicated story pages and no placeholder remains as a substitute for a required story.
 3. **Given** a story is published, **When** reviewed, **Then** it is based on actual events and experiences supplied or confirmed by Himel, with no fictional anecdotes or unsupported outcomes.
-4. **Given** a visitor opens a story page directly or refreshes it, **When** the production site serves the route, **Then** the correct story page loads.
+4. **Given** a visitor opens an individual story's dedicated page directly or refreshes it, **When** the production site serves the route, **Then** the correct story page loads.
 
 ---
 
@@ -125,12 +131,12 @@ A visitor wants to learn about Himel's professional journey through a short vide
 
 **Why this priority**: The Video Résumé is a mandatory final-release requirement but is sequenced after the core written portfolio, project evidence, and accessibility baseline. P3 describes implementation sequencing only: a placeholder is acceptable during development, but the final recording must be published before final release, and a placeholder does not satisfy the requirement.
 
-**Independent Test**: During development, confirm an explicit placeholder is shown and no finished video is claimed. At final release, verify a final recording is published, runs no longer than two minutes, covers the designation, professional journey, key learning and future learning goals, provides mandatory captions or a complete transcript, and has accessible playback controls.
+**Independent Test**: During development, open the Video Résumé section on the home page, confirm an explicit placeholder is shown, and verify no finished video is claimed. At final release, verify a final recording is published, runs no longer than two minutes, covers the designation, professional journey, key learning and future learning goals, provides mandatory captions or a complete transcript, and has accessible playback controls.
 
 **Acceptance Scenarios**:
 
-1. **Given** the final recording has not yet been supplied during development, **When** the Video Résumé section is displayed, **Then** it shows an explicit placeholder without claiming a finished video exists.
-2. **Given** the product is being prepared for final release, **When** the Video Résumé is verified, **Then** the final recording is published and no placeholder remains as a substitute for the required video.
+1. **Given** the final recording has not yet been supplied during development, **When** the Video Résumé section on the home page is displayed, **Then** it shows an explicit placeholder without claiming a finished video exists.
+2. **Given** the product is being prepared for final release, **When** the Video Résumé section on the home page is verified, **Then** the final recording is published and no placeholder remains as a substitute for the required video.
 3. **Given** the final video is published, **When** it is played, **Then** it is no longer than two minutes, includes Himel's designation, describes the professional/work-related journey in approximately the first 30 seconds, and explains key learning to date and future learning goals.
 4. **Given** the final video is published, **When** it is accessed, **Then** mandatory captions or a complete transcript are available and the player and transcript entry point are usable with keyboard and assistive technology.
 
@@ -146,7 +152,7 @@ A visitor wants to learn about Himel's professional journey through a short vide
 - **EventHive**: EventHive must be excluded entirely from the portfolio, including featured projects, the project archive, case studies, and related portfolio content. It must not be selected, published, linked, or represented as portfolio work.
 - **Phone or location not approved**: If public-display approval is missing, the phone number or location is omitted rather than shown by default.
 - **Broken or unavailable external destination**: A live project link or repository link is shown only when available and verified; no dead or fabricated URL is published.
-- **Direct deep-link access**: Project detail pages and story pages must resolve correctly when visited directly or refreshed.
+- **Direct deep-link access**: Featured project case-study pages and individual story pages must resolve correctly when visited directly or refreshed.
 - **No live or repository link**: A project still renders a complete case study, with unavailable links omitted or clearly explained where the requirement allows absence.
 - **Npm or install metrics**: Import/install counts must never be converted into unique users or active users.
 - **Long or enlarged text**: Content must remain readable and usable when text is enlarged or viewed on narrow screens.
@@ -162,12 +168,12 @@ A visitor wants to learn about Himel's professional journey through a short vide
 
 **Navigation and global behavior**
 
-- **FR-001**: The site MUST provide primary navigation to Home, About, Experience, Skills, Projects, Engineering Lab, Stories, and Contact.
+- **FR-001**: The site MUST use a single home page containing anchored sections for About, Experience, Skills, Projects, Engineering Lab, Stories, Video Résumé, and Contact. Primary navigation MUST link to Home (the top of the page) and to the About, Experience, Skills, Projects, Engineering Lab, Stories, and Contact sections.
 - **FR-002**: Desktop navigation MUST be clear and MUST NOT obscure content.
 - **FR-003**: Mobile navigation MUST use accessible open/close behavior and indicate its state.
-- **FR-004**: Navigation MUST work with keyboard and pointer input and indicate the current page or active section where appropriate.
+- **FR-004**: Navigation MUST work with keyboard and pointer input and indicate the active home-page section or current detail page where appropriate.
 - **FR-005**: The footer MUST include compact navigation, selected verified social links, and copyright without excessive duplication.
-- **FR-006**: Project detail pages and story pages MUST support direct navigation and refresh in production.
+- **FR-006**: Featured project case studies and individual stories MUST each have dedicated detail pages, and those pages MUST support direct navigation and refresh in production.
 - **FR-007**: Placeholder states MUST be explicit and consistent so unfinished assets or claims are never mistaken for final evidence.
 
 **Hero and professional identity**

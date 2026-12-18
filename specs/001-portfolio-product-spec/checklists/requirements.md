@@ -40,15 +40,18 @@
 - [x] CHK023 SC-002 requires every mandatory capability defined in `REQUIREMENTS.md` to be present and reachable
 - [x] CHK024 Project selection rules preserve owner approval, genuine engineering evidence, the minimum of three featured projects, and the non-forcing rule
 - [x] CHK025 No implementation work, tasks, architecture plan, dependency choice, or application code has been introduced
+- [x] CHK026 The clarified single-home-page structure with anchored sections is reflected consistently in navigation scenarios and FR-001/FR-004
+- [x] CHK027 Featured project case studies and individual stories are specified consistently as dedicated detail pages
 
 ## Feature Readiness
 
-- [x] CHK026 All functional requirements have clear acceptance scenarios, measurable success criteria, or explicit verification requirements
-- [x] CHK027 User scenarios cover the primary portfolio flows and required final-release content
+- [x] CHK028 All functional requirements have clear acceptance scenarios, measurable success criteria, or explicit verification requirements
+- [x] CHK029 User scenarios cover the primary portfolio flows and required final-release content
 
 ## Notes
 
 - Validation performed against `specs/001-portfolio-product-spec/spec.md`, `REQUIREMENTS.md`, and `.specify/memory/constitution.md` (ratified version 1.0.0).
 - The interaction between P2/P3 story priorities and mandatory final-release requirements is explicitly resolved by the priority interpretation note and the corresponding story, requirement, and success-criterion text.
-- No substantive defects, scope violations, or constitution inconsistencies were found during persistence validation. No approved product decisions were changed.
+- No substantive defects, scope violations, or constitution inconsistencies were found during persistence validation. No previously approved product decisions were changed.
+- The 2026-12-19 clarification (Option A: single home page with anchored sections and dedicated project/story detail pages) was integrated and re-validated against the navigation scenarios, functional requirements, and existing success criteria.
 - SC-002 governs navigation-accessible product capabilities; release-quality gates remain covered by SC-003, SC-005, SC-012, and SC-013.
