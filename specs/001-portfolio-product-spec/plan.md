@@ -174,7 +174,7 @@ Validation is layered by environment. Baseline integrity and safety checks alway
 |---|---|---|---|
 | Local development | Developer machine / local static build | Clearly labelled placeholders are allowed for mandatory final content | Schema and integrity checks always run (EventHive rejection, metric provenance, contact approval flags, safe block types, unique routable slugs); missing final content does not block local development |
 | Preview | Pull-request / branch Vercel preview deployment | Clearly labelled placeholders are allowed for owner review; placeholder stories remain non-routable and previews never count as release evidence | Same baseline schema/integrity checks; preview output is explicitly non-production and never auto-promotes |
-| Production release | Production release build and deployment | No placeholders, unresolved approvals, or assumptions for mandatory final-release content | An explicit fail-closed release-validation mode MUST pass; any missing/unknown mode or failed check aborts release |
+| Production release | Production release build and deployment | No blocking placeholders, unresolved approvals, or assumptions for mandatory final-release content. Blocking placeholders include required prose/media/document placeholders, included optional gallery placeholders, and placeholder experience/story/video résumé entries. Permitted exceptions are transparent unconfirmed chronology placeholders rendered as unconfirmed or omitted, and internal, non-rendered `About.unresolvedAnecdotes` metadata. | An explicit fail-closed release-validation mode MUST pass against the complete content bundle; any missing/unknown mode or failed check aborts release |
 
 The explicit production release-validation mode MUST fail closed when mandatory final-release content or approvals are missing, including:
 
@@ -182,12 +182,14 @@ The explicit production release-validation mode MUST fail closed when mandatory 
 - unsupported, incomplete, or unapproved metric evidence, or npm metrics presented as anything other than user-reported peak weekly npm installs without added evidence;
 - fewer than two genuine, owner-approved published stories, missing real-experience confirmation, or a routable placeholder story;
 - no published final Video Résumé, duration over 120 seconds, missing required coverage metadata, or missing captions/complete transcript;
-- placeholder résumé, profile/featured media, required project/story content, or any other unresolved mandatory approval;
+- required prose/media/document placeholders (including placeholder résumé, profile/featured media, required project/story prose or media, and included optional gallery placeholders), placeholder experience/story/video résumé entries, public rendering of `About.unresolvedAnecdotes` metadata, or any other unresolved mandatory approval;
 - public phone, location, or WhatsApp shown without the required confirmation/approval flags;
 - EventHive appearing anywhere in public portfolio content;
 - referenced static assets missing, or actual asset facts (for example, media presence and video duration) inconsistent with metadata.
 
-Fail-closed behavior: the release gate exits non-zero on any failure, rejects unknown mode values, and provides no implicit placeholder bypass. Development and preview builds may proceed with labelled placeholders after baseline checks pass, but production release is allowed only after the release-validation mode passes, automated checks pass, actual asset facts are verified, and the owner approves deployment.
+Permitted exceptions: unconfirmed chronology placeholders for education and experience dates may remain only when rendered as explicit unconfirmed dates or omitted without inference, and internal `About.unresolvedAnecdotes` metadata may remain only when not rendered publicly. These exceptions do not relax the final résumé, final video résumé, required project/story content, metric evidence, contact-approval, or EventHive requirements.
+
+Fail-closed behavior: the release gate exits non-zero on any failure, rejects unknown mode values, and provides no implicit placeholder bypass; the permitted chronology and internal-metadata exceptions do not bypass any mandatory final-content, evidence, approval, or EventHive check. Development and preview builds may proceed with labelled placeholders after baseline checks pass, but production release is allowed only after the release-validation mode passes, automated checks pass, actual asset facts are verified, and the owner approves deployment.
 
 ### D8. Vercel static deployment behind owner approval
 
@@ -323,7 +325,7 @@ Exact filenames may adapt to the scaffold, but the separation of route files, pr
 - Unknown routes, unknown project slugs, unpublished stories, placeholder story routes, archive-only project detail requests, and EventHive attempts render the static not-found page.
 - Missing final media or content uses the explicit, clearly labelled placeholder component in local development and preview only, and is not presented as evidence. Some placeholder entries (for example, stories) remain non-routable.
 - There are no data-fetching loading states because no runtime data source exists.
-- Validation failure behavior is mode-specific: schema/integrity failures stop builds in every environment; clearly labelled placeholders are tolerated only in local development and preview; the fail-closed production release-validation mode rejects any placeholder, unresolved mandatory content, or missing approval and aborts production release.
+- Validation failure behavior is mode-specific: schema/integrity failures stop builds in every environment; clearly labelled placeholders are tolerated in local development and preview; the fail-closed production release-validation mode rejects blocking placeholders (required prose/media/document placeholders, included optional gallery placeholders, and placeholder experience/story/video résumé entries), unresolved mandatory content, or missing approval and aborts production release. Permitted exceptions are transparent unconfirmed chronology placeholders rendered as unconfirmed or omitted, and internal non-rendered `About.unresolvedAnecdotes` metadata.
 
 ### 5.6 Static-export implementation constraints
 
@@ -372,9 +374,9 @@ Automated validation MUST check:
 - Phone and location cannot render unless approval flags are true.
 - Required featured-project fields and permitted links are valid.
 - No arbitrary HTML or unknown block types exist.
-- Baseline schema/integrity checks run in every environment; the explicit fail-closed production release-validation mode evaluates required counts, publication approvals, final-content completeness, placeholder absence, actual asset facts, and mandatory approval flags.
+- Baseline schema/integrity checks run in every environment; the explicit fail-closed production release-validation mode evaluates required counts, publication approvals, final-content completeness, blocking-placeholder absence (excluding permitted transparent unconfirmed chronology placeholders and internal non-rendered `About.unresolvedAnecdotes` metadata), actual asset facts, and mandatory approval flags.
 - Local development and preview builds may contain clearly labelled placeholders, but placeholder stories remain non-routable and placeholder content never satisfies release requirements.
-- No placeholder story is routable; placeholder media/content is explicitly labelled development/preview material and never presented as final evidence.
+- No placeholder story is routable in any environment; placeholder media/content is explicitly labelled development/preview material and never presented as final evidence. Production release rejects required prose/media/document placeholders, included optional gallery placeholders, placeholder experience/story/video résumé entries, and public rendering of `About.unresolvedAnecdotes` metadata; unconfirmed chronology placeholders are rendered explicitly or omitted, and `About.unresolvedAnecdotes` metadata remains internal and non-rendered.
 - Project and story slugs are unique, URL-safe, and deterministic.
 - Sitemap input excludes unpublished and archive-only items.
 
@@ -490,7 +492,7 @@ CI uses Chromium for every change; Firefox and WebKit run for release readiness 
 - Vercel project connected to the repository; static framework preset for Next.js export.
 - Build on a pinned, Vercel-supported Node LTS version after confirming platform support and official docs.
 - Branch/PR preview deployments allow clearly labelled placeholders for owner review, enforce baseline validation, and are explicitly non-production; previews never auto-promote.
-- Production release build requires the explicit fail-closed release-validation mode (D7); missing or unknown mode, placeholders, missing mandatory final content/approvals, or failed integrity checks abort the release build/deployment.
+- Production release build requires the explicit fail-closed release-validation mode (D7) over the complete content bundle; missing or unknown mode, blocking placeholders (required prose/media/document placeholders, included optional gallery placeholders, and placeholder experience/story/video résumé entries), missing mandatory final content/approvals, or failed integrity checks abort the release build/deployment. Permitted exceptions are transparent unconfirmed chronology placeholders rendered as unconfirmed or omitted, and internal non-rendered `About.unresolvedAnecdotes` metadata.
 - Build environment: canonical public site URL for production and an explicit preview URL policy; public canonical URL is not a secret; no runtime secrets or services.
 - Output: static `out/` directory with pre-generated responsive image derivatives, `404.html`, hashed assets, sitemap, robots, media, and fonts.
 - Project/story detail routes are generated via `generateStaticParams()` with `dynamicParams = false`; direct refresh relies on trailing-slash static files and Vercel static routing, and non-generated URLs return `404.html`. Verify at the live URL.
