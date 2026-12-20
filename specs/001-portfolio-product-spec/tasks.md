@@ -46,7 +46,7 @@
 
 **Critical**: No user story implementation begins until this phase is complete.
 
-- [ ] T010 Create strict Zod schemas and TypeScript types for all core entities, the constrained prose block union, metric evidence, media assets, placeholders, and validation modes in `src/content/schema.ts`; reject unknown keys and raw HTML/MDX.
+- [X] T010 Create strict Zod schemas and TypeScript types for all core entities, the constrained prose block union, metric evidence, media assets, placeholders, and validation modes in `src/content/schema.ts`; reject unknown keys and raw HTML/MDX.
 - [ ] T011 [P] Implement shared integrity helpers in `src/lib/validation.ts` for case-insensitive EventHive rejection, required metric source/label/period, npm user-reported label enforcement, contact approval flags, placeholder detection, unique URL-safe slugs, and featured-project required fields.
 - [ ] T012 [P] Implement content selectors, stable section IDs/navigation configuration, route eligibility, and sitemap input derivation in `src/lib/content.ts` and `src/lib/navigation.ts`.
 - [ ] T013 Implement the explicit content-validation CLI and package scripts in `scripts/validate-content.*` and `package.json` with local-development, preview, and fail-closed production-release modes; unknown or missing release mode must exit non-zero.
