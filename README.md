@@ -17,6 +17,7 @@ This repository contains the approved product foundation and the engineering fou
 - `docs/engineering/ENGINEERING-CONSTITUTION-DRAFT.md` — historical draft only; superseded by the ratified constitution.
 - `docs/engineering/AGENT-WORKFLOW.md` — controlled development lifecycle.
 - `docs/engineering/PHASE-2-SETUP.md` — setup and verification record.
+- `docs/engineering/ESLINT-TOOLCHAIN-DECISION.md` — ESLint 10 compatibility decision and accepted transitive peer-metadata warnings.
 - `.specify/` and `.opencode/commands/` — GitHub Spec Kit 1.5.1 OpenCode integration.
 
 ## Local development
@@ -53,7 +54,7 @@ npm run lighthouse
 
 ## Important status
 
-- Project Phase 1 (product foundation) and Phase 2 (engineering foundation) are committed. The spec 001 Phase 1 application scaffold (T001–T009) is implemented and verified locally; those scaffold changes are uncommitted pending the owner's commit approval and have not been pushed.
+- Project Phase 1 (product foundation), Phase 2 (engineering foundation), and the spec 001 Phase 1 application scaffold (T001–T009) are committed.
 - The engineering constitution is ratified at version 1.0.0 (2026-12-18).
 - Spec Kit 1.5.1 is installed and the OpenCode integration is initialized; `specify check` reports ready.
 - No feature work beyond the Phase 1 scaffold has started; T010 onward remain pending.
