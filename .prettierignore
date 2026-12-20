@@ -1,0 +1,31 @@
+# Generated and dependency directories
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+.vercel/
+
+# Generated files
+package-lock.json
+next-env.d.ts
+*.tsbuildinfo
+
+# Empty-directory placeholders
+.gitkeep
+
+# Owner-managed and specification documentation
+specs/
+docs/
+.specify/
+.opencode/
+README.md
+AGENTS.md
+CONTENT-INVENTORY.md
+OPEN-QUESTIONS.md
+PRODUCT.md
+REQUIREMENTS.md
+LICENSE

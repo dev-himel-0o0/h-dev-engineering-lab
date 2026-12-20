@@ -1,0 +1,53 @@
+{
+  "name": "himel-engineering-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Premium professional portfolio for Shahadat Himel with an AI-native Engineering Lab.",
+  "engines": {
+    "node": "26.x",
+    "npm": "12.x"
+  },
+  "packageManager": "npm@12.2.3",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "serve:static": "serve out --listen 3000 --no-clipboard",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:unit": "vitest run --passWithNoTests",
+    "test:e2e": "playwright test --project=chromium --pass-with-no-tests",
+    "test:a11y": "playwright test --project=chromium --grep @axe --pass-with-no-tests",
+    "test": "npm run test:unit && npm run test:e2e",
+    "lighthouse:mobile": "lhci autorun --config=./lighthouserc.cjs",
+    "lighthouse:desktop": "lhci autorun --config=./lighthouserc.desktop.cjs",
+    "lighthouse": "npm run lighthouse:mobile && npm run lighthouse:desktop"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "0.18.0",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.3",
+    "postcss": "8.5.35",
+    "prettier": "3.10.3",
+    "serve": "14.2.8",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

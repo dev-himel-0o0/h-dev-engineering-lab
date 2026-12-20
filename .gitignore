@@ -74,9 +74,17 @@ web_modules/
 .cache
 .parcel-cache
 
-# Next.js build output
+# Next.js build output and generated types
 .next
 out
+next-env.d.ts
+.vercel
+
+# Lighthouse CI and Playwright artifacts
+.lighthouseci
+playwright-report
+test-results
+blob-report
 
 # Nuxt.js build / generate output
 .nuxt
