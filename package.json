@@ -10,8 +10,11 @@
   },
   "packageManager": "npm@12.2.3",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "tsx scripts/dev.ts",
+    "build": "tsx scripts/build.ts",
+    "validate:content:local-development": "tsx scripts/validate-content.ts --mode local-development",
+    "validate:content:preview": "tsx scripts/validate-content.ts --mode preview",
+    "validate:content:production-release": "tsx scripts/validate-content.ts --mode production-release",
     "serve:static": "serve out --listen 3000 --no-clipboard",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
@@ -46,6 +49,7 @@
     "serve": "14.2.8",
     "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
+    "tsx": "4.23.16",
     "typescript": "6.0.3",
     "vite": "8.4.4",
     "vitest": "5.1.2"

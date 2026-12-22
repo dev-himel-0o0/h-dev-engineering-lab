@@ -40,13 +40,15 @@ npm run typecheck
 npm run lint
 npm run format:check
 npm run test:unit
-npm run build
+npm run build -- --mode preview
 npm run test:e2e
 npm run test:a11y
 npm run lighthouse
 ```
 
-`npm run build` writes the static export to `out/`. Vercel pins the same npm version in `vercel.json`; see `docs/engineering/DEPLOYMENT-POLICY.md` for the deployment rationale and limitations.
+`npm run build` requires an explicit mode: `npm run build -- --mode local-development`, `npm run build -- --mode preview`, or `npm run build -- --mode production-release`. There is no implicit default. `local-development` and `preview` run baseline schema and integrity validation with labelled placeholders and missing future modules permitted; `preview` is intended for owner review. `production-release` adds the production completeness requirements: all ten top-level content modules, at least three eligible featured projects, at least two eligible published stories, and a published Video Résumé. A successful build writes the static export to `out/`. Use `npm run validate:content:local-development`, `npm run validate:content:preview`, or `npm run validate:content:production-release` to run validation without building. `npm run dev` always validates in `local-development` mode and rejects `--mode` arguments.
+
+Vercel builds through the same validated wrapper: `VERCEL=1` with `VERCEL_ENV=preview` selects `preview`, and `VERCEL=1` with `VERCEL_ENV=production` selects `production-release`. Missing, partial, unknown, or conflicting Vercel/CLI mode information aborts before Next.js starts; Vercel project settings must enable System Environment Variables. GitHub Actions runs `npm run build -- --mode preview`. Vercel pins the same npm version in `vercel.json`; see `docs/engineering/CONTENT-VALIDATION.md` for mode rules and `docs/engineering/DEPLOYMENT-POLICY.md` for deployment rationale and limitations.
 
 ## Temporary scaffold allowances
 

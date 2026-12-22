@@ -15,12 +15,16 @@ This policy records the owner-controlled deployment boundaries for the static ex
 ## Preview deployments
 
 - Pull-request and branch deployments are preview-only, clearly labelled placeholders are permitted for owner review, and baseline content/schema validation applies.
+- The Vercel build command invokes the validated wrapper in `package.json`. A preview build must complete the preview content-validation mode before `next build` starts: the wrapper maps `VERCEL=1` with `VERCEL_ENV=preview` to `preview`, fails closed on a missing, partial, unknown, or conflicting Vercel/CLI context, and sets `CONTENT_VALIDATION_MODE` for the Next.js child process. Vercel project settings must enable System Environment Variables so this context is available.
 - Preview deployments are never production evidence and must never be promoted or aliased to production automatically.
 - Placeholder stories remain non-routable in every environment.
+- The module contract, discovery rules, and static-generation consumer contract are documented in `docs/engineering/CONTENT-VALIDATION.md`.
 
 ## Production releases
 
 - Production promotion is owner-controlled and blocked until the fail-closed production release-validation mode passes, automated checks pass, manual accessibility/link/smoke and performance verification is recorded, and the owner explicitly approves deployment.
+- The validated wrapper maps `VERCEL=1` with `VERCEL_ENV=production` to `production-release`; local release checks use the explicit `production-release` CLI mode. Missing, unknown, or conflicting modes abort before Next.js starts. Production-release validation fails closed unless all ten required top-level content modules are present and schema-valid, at least three eligible featured projects and two eligible published stories exist, the Video Résumé is published, and blocking placeholders and integrity failures are resolved as defined in `docs/engineering/CONTENT-VALIDATION.md`.
+- Physical asset existence and format checks, field-data performance verification, and deployment promotion are not implemented by the content-validation gate; they remain separate release-verification work.
 - The temporary `--passWithNoTests` / `--pass-with-no-tests` flags in the scaffold test scripts are setup allowances, not release evidence. T022 and T023 must add the first real tests, and those flags must be removed before the production release checks above are accepted.
 - Canonical production URL configuration is supplied through the approved non-secret build environment variable; no production domain is assumed or guessed in this repository.
 - Until those approvals and release checks are complete, the production branch must not be configured for automatic production promotion in Vercel.
