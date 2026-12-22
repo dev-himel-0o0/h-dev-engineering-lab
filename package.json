@@ -1,9 +1,9 @@
 {
-  "name": "himel-engineering-lab",
+  "name": "h-dev-engineering-lab",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Premium professional portfolio for Shahadat Himel with an AI-native Engineering Lab.",
+  "description": "Professional engineering portfolio for Shahadat Himel, presented as h.dev Engineering Lab — AI-Native Software Factory.",
   "engines": {
     "node": "26.x",
     "npm": "12.x"

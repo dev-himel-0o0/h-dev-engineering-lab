@@ -1,4 +1,4 @@
-# Himel Engineering Lab — Content Inventory
+# h.dev Engineering Lab — Content Inventory
 
 > This inventory combines details supplied directly by Himel with information found in public GitHub documentation. **USER CONFIRMED** means supplied by Himel; **GITHUB DOCUMENTED** means present in a public repository/profile; **VERIFY BEFORE PUBLICATION** means a date, claim, metric, or detail still needs evidence or a final check.
 

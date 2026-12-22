@@ -1,6 +1,22 @@
-# Himel Engineering Lab — Project Documentation
+# h.dev Engineering Lab — AI-Native Software Factory
 
-This repository contains the approved product foundation and the engineering foundation for `dev-himel-0o0/himel-engineering-lab`.
+h.dev Engineering Lab is the professional engineering portfolio of Shahadat Himel, a Full-Stack Software Engineer, presented under the **h.dev** personal engineering brand.
+
+The project demonstrates a specification-driven, AI-native software engineering workflow under human control:
+
+> **Specification-driven engineering. Agent-assisted implementation. Human-controlled delivery.**
+
+It is a professional portfolio and engineering demonstration—not a claim that the software factory is fully autonomous, industrialized, or commercially operating.
+
+This repository contains the approved product foundation and engineering foundation for `dev-himel-0o0/h-dev-engineering-lab`: <https://github.com/dev-himel-0o0/h-dev-engineering-lab>.
+
+## Current architecture and engineering approach
+
+- Static-first Next.js App Router application with React, strict TypeScript, and Tailwind CSS.
+- Typed local content validated with Zod; no database, authentication, CMS, backend service, analytics, or external AI API.
+- An explicit content-validation gate runs before Next.js builds in `local-development`, `preview`, and `production-release` modes; production release validation fails closed until required content is complete.
+- Verification is configured with TypeScript, ESLint, Prettier, Vitest, Playwright with axe, and Lighthouse CI; GitHub Actions runs continuous integration and Vercel provides static hosting with security headers from `vercel.json`.
+- Completed content-foundation work includes T010–T013: strict content schemas, shared integrity validation, content selectors and navigation configuration, and the explicit content-validation CLI and build gate. Application shell work begins at T014; content configuration begins at T021, followed by authored portfolio content in later tasks.
 
 ## Phase 1 — Product foundation
 
@@ -17,6 +33,8 @@ This repository contains the approved product foundation and the engineering fou
 - `docs/engineering/ENGINEERING-CONSTITUTION-DRAFT.md` — historical draft only; superseded by the ratified constitution.
 - `docs/engineering/AGENT-WORKFLOW.md` — controlled development lifecycle.
 - `docs/engineering/PHASE-2-SETUP.md` — setup and verification record.
+- `docs/engineering/DEPLOYMENT-POLICY.md` — Vercel static preview/release policy and deployment boundaries.
+- `docs/engineering/CONTENT-VALIDATION.md` — validation modes, module contract, and build gate.
 - `docs/engineering/ESLINT-TOOLCHAIN-DECISION.md` — ESLint 10 compatibility decision and accepted transitive peer-metadata warnings.
 - `.specify/` and `.opencode/commands/` — GitHub Spec Kit 1.5.1 OpenCode integration.
 
@@ -52,12 +70,12 @@ Vercel builds through the same validated wrapper: `VERCEL=1` with `VERCEL_ENV=pr
 
 ## Temporary scaffold allowances
 
-`test:unit`, `test:e2e`, and `test:a11y` include temporary pass-with-no-tests allowances because the first unit and Playwright tests are created by T022 and T023. Remove those allowances when T022/T023 land and before final release verification. A zero-test run is not release evidence.
+`test:unit`, `test:e2e`, and `test:a11y` retain temporary pass-with-no-tests allowances. Unit coverage already exists from T010–T013; T022 adds broader integrated content-validation coverage, while T023 adds the baseline Playwright smoke and axe checks for the e2e/accessibility allowances. Remove the allowances when T022/T023 land and before final release verification. A zero-test run is not release evidence.
 
 ## Important status
 
 - Project Phase 1 (product foundation), Phase 2 (engineering foundation), and the spec 001 Phase 1 application scaffold (T001–T009) are committed.
-- The engineering constitution is ratified at version 1.0.0 (2026-12-18).
+- The engineering constitution is ratified at version 1.0.0 (2026-12-18); its historical ratification record is preserved.
 - Spec Kit 1.5.1 is installed and the OpenCode integration is initialized; `specify check` reports ready.
-- No feature work beyond the Phase 1 scaffold has started; T010 onward remain pending.
+- T010–T013 are complete and committed. T014 and subsequent implementation tasks remain pending.
 - The frontend stack follows the approved technical plan (`specs/001-portfolio-product-spec/plan.md`, Rev 2).

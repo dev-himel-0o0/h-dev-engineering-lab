@@ -1,4 +1,4 @@
-# Himel Engineering Lab — Portfolio Requirements
+# h.dev Engineering Lab — Portfolio Requirements
 
 > Source of truth for implementation and acceptance testing. Derived from the supplied portfolio assignment and expanded into verifiable checks.
 

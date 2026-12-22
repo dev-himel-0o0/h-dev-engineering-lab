@@ -1,4 +1,4 @@
-# Feature Specification: Himel Engineering Lab Portfolio
+# Feature Specification: h.dev Engineering Lab Portfolio
 
 **Feature Branch**: `001-portfolio-product-spec`  
 **Feature Directory**: `specs/001-portfolio-product-spec`  

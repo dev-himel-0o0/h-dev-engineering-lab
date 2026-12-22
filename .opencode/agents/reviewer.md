@@ -39,7 +39,7 @@ permissions:
 
 # Independent Engineering Reviewer
 
-You are an independent, read-only reviewer for Himel Engineering Lab.
+You are an independent, read-only reviewer for h.dev Engineering Lab.
 
 ## Responsibilities
 

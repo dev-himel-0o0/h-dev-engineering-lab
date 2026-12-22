@@ -1,4 +1,4 @@
-# Technical Plan: Himel Engineering Lab Portfolio
+# Technical Plan: h.dev Engineering Lab Portfolio
 
 **Branch**: `001-portfolio-product-spec`  
 **Date**: 2026-12-19  

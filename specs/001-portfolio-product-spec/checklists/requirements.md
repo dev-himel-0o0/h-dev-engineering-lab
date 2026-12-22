@@ -1,4 +1,4 @@
-# Specification Quality Checklist: Himel Engineering Lab Portfolio
+# Specification Quality Checklist: h.dev Engineering Lab Portfolio
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning  
 **Created**: 2026-12-19  

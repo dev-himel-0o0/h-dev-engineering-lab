@@ -1,13 +1,16 @@
-# Himel Engineering Lab — Product Definition
+# h.dev Engineering Lab — Product Definition
 
 > Status: Product direction approved. Some career dates, story details, and media assets remain open and are tracked in `OPEN-QUESTIONS.md`.
 
 ## 1. Product identity
 
-- **Product:** Himel Engineering Lab
-- **Repository:** `dev-himel-0o0/himel-engineering-lab`
+- **Brand:** h.dev
+- **Product:** h.dev Engineering Lab
+- **Repository:** `dev-himel-0o0/h-dev-engineering-lab`
+- **Engineering positioning:** AI-Native Software Factory
+- **Positioning statement:** Specification-driven engineering. Agent-assisted implementation. Human-controlled delivery.
 - **Primary product:** A premium professional engineering portfolio.
-- **Signature differentiator:** An AI-native Engineering Lab that explains how ideas become well-engineered software through specifications, agent-assisted implementation, verification, review, and controlled delivery.
+- **Signature differentiator:** An AI-Native Software Factory workflow, demonstrated transparently through the Engineering Lab, explaining how ideas become well-engineered software through specifications, agent-assisted implementation, verification, review, and controlled delivery.
 - **Owner:** Shahadat Himel
 - **Professional designation:** Full-Stack Software Engineer
 - **Professional focus:** Full-stack software, TypeScript/JavaScript, developer tools, backend systems, open source, and AI-native engineering workflows.
@@ -16,11 +19,11 @@
 
 Create a distinctive, evidence-led professional portfolio that helps recruiters, engineering leaders, founders, and collaborators understand who Himel is, what he has built, how he approaches engineering problems, and how to contact him.
 
-The site must feel like a premium professional portfolio first. The AI-native Engineering Lab is a major part of the identity, but it must support—not replace—evidence of professional experience and shipped work.
+The site must feel like a premium professional portfolio first. The Engineering Lab, which demonstrates the AI-Native Software Factory positioning, is a major part of the identity, but it must support—not replace—evidence of professional experience and shipped work.
 
 ## 3. Positioning
 
-**Positioning statement**
+**Personal positioning statement**
 
 > I am a Full-Stack Software Engineer who builds practical software, developer tools, and AI-native engineering workflows that remove friction and solve real problems.
 

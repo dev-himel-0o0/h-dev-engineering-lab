@@ -1,8 +1,10 @@
-# Himel Engineering Lab — Agent Instructions
+# h.dev Engineering Lab — Agent Instructions
 
 ## Project purpose
 
-This repository contains a premium professional portfolio for Shahadat Himel, a Full-Stack Software Engineer. A major differentiator is the AI-native Engineering Lab: a transparent explanation and demonstration of a controlled, specification-driven software engineering workflow.
+This repository contains the professional engineering portfolio of Shahadat Himel, a Full-Stack Software Engineer. `h.dev` is Shahadat Himel's personal engineering brand, and `h.dev Engineering Lab` is the complete portfolio/project identity, positioned as an **AI-Native Software Factory**.
+
+The portfolio explains and demonstrates a controlled, specification-driven, AI-native software engineering workflow: specification-driven engineering, agent-assisted implementation, and human-controlled delivery. The Engineering Lab is a major differentiator within the portfolio, but the project is a personal engineering portfolio—not an anonymous software agency, commercial software company, or autonomous AI startup. Clearly distinguish implemented capabilities from planned capabilities.
 
 ## Read these sources first
 

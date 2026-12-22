@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Himel Engineering Lab",
+  title: "h.dev Engineering Lab",
 };
 
 type RootLayoutProps = Readonly<{
