@@ -1,16 +1,50 @@
 /*
- * Base CSS custom properties for the editorial monochrome design direction.
- * Final token values and documented contrast pairs are completed in T020.
+ * h.dev Engineering Lab — finalized monochrome design tokens (T020).
+ *
+ * The palette is neutral, light-mode only, and consumed through semantic
+ * custom properties. Local font files are not present in the repository yet;
+ * defensible system stacks are preserved until self-hosted fonts are added.
+ *
+ * Shadow policy: no elevation tokens are defined. Hierarchy relies on
+ * typography, whitespace, and hairline borders rather than shadows.
+ *
+ * Contrast verification (WCAG 2.2 AA relative-luminance formula)
+ * Foreground token          Background token          Ratio    Threshold  Result
+ * ------------------------- ------------------------- -------- ---------- ------
+ * --color-ink               --color-paper             18.88:1  4.5:1      PASS
+ * --color-muted             --color-paper              7.81:1  4.5:1      PASS
+ * --color-ink               --color-surface            17.32:1  4.5:1      PASS
+ * --color-muted             --color-surface             7.17:1  4.5:1      PASS
+ * --color-paper             --color-ink                18.88:1  4.5:1      PASS
+ * --color-link              --color-paper              15.13:1  4.5:1      PASS
+ * --color-link-hover        --color-paper              18.88:1  4.5:1      PASS
+ * --color-link              --color-surface             13.88:1  4.5:1      PASS
+ * --color-link-hover        --color-surface             17.32:1  4.5:1      PASS
+ * --color-focus             --color-paper              18.88:1  3:1        PASS
+ * --color-focus             --color-surface            17.32:1  3:1        PASS
+ * --color-control-border    --color-paper               4.54:1  3:1        PASS
+ * --color-control-border    --color-surface             4.17:1  3:1        PASS
+ *
+ * Decorative hairline note: --color-rule measures 1.48:1 against --color-paper
+ * and 1.36:1 against --color-surface. It is reserved for non-semantic
+ * separators and decorative outlines; control boundaries and focus indicators
+ * use --color-control-border and --color-focus, which meet 3:1.
  */
 :root {
   color-scheme: light;
 
+  /* Color roles */
   --color-paper: #ffffff;
+  --color-surface: #f5f5f5;
   --color-ink: #111111;
   --color-muted: #525252;
   --color-rule: #d4d4d4;
+  --color-control-border: #767676;
+  --color-link: #262626;
+  --color-link-hover: #111111;
   --color-focus: #111111;
 
+  /* Typography */
   --font-sans:
     ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
@@ -19,18 +53,48 @@
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
     monospace;
 
-  --container-width: 72rem;
-  --measure: 65ch;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.08rem + 0.225vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.18rem + 0.35vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.36rem + 0.7vw, 1.875rem);
+  --text-3xl: clamp(1.875rem, 1.62rem + 1.275vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 1.8rem + 2.25vw, 3.25rem);
+  --text-5xl: clamp(2.75rem, 2.15rem + 3vw, 4.25rem);
+  --leading-tight: 1.1;
+  --leading-body: 1.6;
+  --tracking-tight: -0.02em;
+
+  /* Spacing: 4px base grid plus fluid rhythm and layout dimensions */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
   --space-gutter: clamp(1rem, 4vw, 2.5rem);
   --space-section: clamp(3rem, 8vw, 6rem);
+  --measure: 65ch;
+  --container-width: 72rem;
   --header-offset: 4.5rem;
+  --section-scroll-offset: calc(var(--header-offset) + var(--space-2));
 
-  --radius-sm: 0.25rem;
+  /* Borders and radii */
   --border-hairline: 1px;
+  --radius-sm: 0.25rem;
 
+  /* Focus ring */
   --focus-ring-width: 2px;
   --focus-ring-offset: 3px;
 
+  /* Motion */
   --motion-duration-fast: 150ms;
   --motion-duration-base: 200ms;
   --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
