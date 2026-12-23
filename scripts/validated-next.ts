@@ -3,13 +3,24 @@ import type { ValidationMode } from "@/content/schema";
 import type { ProcessOutcome, ProcessRunner } from "./process-runner";
 import { formatValidationReport } from "./validation-output";
 import type { WorkspaceValidationResult } from "./content-loader";
+import { generateImagesFromWorkspace } from "./generate-images";
 
 export type WorkspaceValidator = (mode: ValidationMode) => Promise<WorkspaceValidationResult>;
+
+export interface ResponsiveImageGenerationResult {
+  readonly imageCount: number;
+  readonly derivativeCount: number;
+}
+
+export type ResponsiveImageGenerator = (options: {
+  readonly rootDir: string;
+}) => Promise<ResponsiveImageGenerationResult>;
 
 export interface ValidatedNextOptions {
   readonly nextArgs: readonly string[];
   readonly mode: ValidationMode;
   readonly validate: WorkspaceValidator;
+  readonly generateImages?: ResponsiveImageGenerator;
   readonly runner: ProcessRunner;
   readonly env: Readonly<Record<string, string | undefined>>;
   readonly cwd: string;
@@ -35,6 +46,19 @@ export async function runValidatedNext(options: ValidatedNextOptions): Promise<P
 
   if (!validation.result.ok) {
     log("Next.js was not started because content validation failed.");
+    return { type: "exit", code: 1 };
+  }
+
+  const generateImages = options.generateImages ?? generateImagesFromWorkspace;
+
+  try {
+    const images = await generateImages({ rootDir: options.cwd });
+    log(
+      `Responsive images generated: ${images.imageCount} image(s), ${images.derivativeCount} derivative(s).`,
+    );
+  } catch (error) {
+    log(`Responsive image generation failed: ${errorMessage(error)}`);
+    log("Next.js was not started because responsive image generation failed.");
     return { type: "exit", code: 1 };
   }
 

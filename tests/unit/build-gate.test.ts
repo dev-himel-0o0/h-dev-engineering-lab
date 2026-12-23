@@ -75,6 +75,12 @@ async function createTrackedWorkspace(): Promise<string> {
   return root;
 }
 
+async function createEmptyMediaWorkspace(): Promise<string> {
+  const root = await createTrackedWorkspace();
+  await writeWorkspaceFile(root, "src/content/media.ts", "export default [];\n");
+  return root;
+}
+
 function isolatedEnvironment(
   extra: Readonly<Record<string, string | undefined>> = {},
 ): NodeJS.ProcessEnv {
@@ -177,6 +183,7 @@ describe("build validation mode resolution", () => {
 
 describe("validated build wrapper", () => {
   it("validates completely before starting Next and passes the explicit mode to the child", async () => {
+    const root = await createEmptyMediaWorkspace();
     const events: string[] = [];
     const validationCalls: ValidationMode[] = [];
     const runs: RecordedRun[] = [];
@@ -186,7 +193,7 @@ describe("validated build wrapper", () => {
     const outcome = await runBuild({
       argv: ["--mode", "production-release"],
       env: { VERCEL: undefined },
-      cwd: "/workspace",
+      cwd: root,
       validate: createValidator("success", events, validationCalls),
       runner,
       log: (line) => logs.push(line),
@@ -197,10 +204,10 @@ describe("validated build wrapper", () => {
     expect(validationCalls).toEqual(["production-release"]);
     expect(runs).toHaveLength(1);
     expect(runs[0]).toMatchObject({
-      command: path.join("/workspace", "node_modules", ".bin", "next"),
+      command: path.join(root, "node_modules", ".bin", "next"),
       args: ["build"],
       options: {
-        cwd: "/workspace",
+        cwd: root,
         env: expect.objectContaining({
           CONTENT_VALIDATION_MODE: "production-release",
         }),
@@ -249,11 +256,12 @@ describe("validated build wrapper", () => {
   });
 
   it("propagates the Next.js child exit code and signal outcome", async () => {
+    const root = await createEmptyMediaWorkspace();
     const events: string[] = [];
     const exitOutcome = await runBuild({
       argv: ["--mode", "preview"],
       env: {},
-      cwd: "/workspace",
+      cwd: root,
       validate: createValidator("success", events),
       runner: createRunner({ type: "exit", code: 7 }, events),
       log: () => undefined,
@@ -264,7 +272,7 @@ describe("validated build wrapper", () => {
     const signalOutcome = await runBuild({
       argv: ["--mode", "preview"],
       env: {},
-      cwd: "/workspace",
+      cwd: root,
       validate: createValidator("success", events),
       runner: createRunner({ type: "signal", signal: "SIGTERM" }, events),
       log: () => undefined,
@@ -274,6 +282,7 @@ describe("validated build wrapper", () => {
   });
 
   it("maps Vercel production builds to production-release and overwrites any inherited runtime mode", async () => {
+    const root = await createEmptyMediaWorkspace();
     const events: string[] = [];
     const validationCalls: ValidationMode[] = [];
     const runs: RecordedRun[] = [];
@@ -285,7 +294,7 @@ describe("validated build wrapper", () => {
         VERCEL_ENV: "production",
         CONTENT_VALIDATION_MODE: "preview",
       },
-      cwd: "/workspace",
+      cwd: root,
       validate: createValidator("success", events, validationCalls),
       runner: createRunner({ type: "exit", code: 0 }, events, runs),
       log: () => undefined,
@@ -299,6 +308,7 @@ describe("validated build wrapper", () => {
 
 describe("validated development wrapper", () => {
   it("validates in local-development mode before starting next dev", async () => {
+    const root = await createEmptyMediaWorkspace();
     const events: string[] = [];
     const validationCalls: ValidationMode[] = [];
     const runs: RecordedRun[] = [];
@@ -306,7 +316,7 @@ describe("validated development wrapper", () => {
     const outcome = await runDev({
       argv: [],
       env: { CONTENT_VALIDATION_MODE: "production-release" },
-      cwd: "/workspace",
+      cwd: root,
       validate: createValidator("success", events, validationCalls),
       runner: createRunner({ type: "exit", code: 0 }, events, runs),
       log: () => undefined,
@@ -318,7 +328,7 @@ describe("validated development wrapper", () => {
     expect(runs[0]).toMatchObject({
       args: ["dev"],
       options: {
-        cwd: "/workspace",
+        cwd: root,
         env: expect.objectContaining({
           CONTENT_VALIDATION_MODE: "local-development",
         }),
@@ -369,6 +379,7 @@ describe("validated development wrapper", () => {
   });
 
   it("forwards ordinary Next.js arguments after local-development validation", async () => {
+    const root = await createEmptyMediaWorkspace();
     const events: string[] = [];
     const validationCalls: ValidationMode[] = [];
     const runs: RecordedRun[] = [];
@@ -376,7 +387,7 @@ describe("validated development wrapper", () => {
     const outcome = await runDev({
       argv: ["--port", "3001", "--hostname", "0.0.0.0"],
       env: { CONTENT_VALIDATION_MODE: "production-release" },
-      cwd: "/workspace",
+      cwd: root,
       validate: createValidator("success", events, validationCalls),
       runner: createRunner({ type: "exit", code: 0 }, events, runs),
       log: () => undefined,
@@ -388,7 +399,7 @@ describe("validated development wrapper", () => {
     expect(runs[0]).toMatchObject({
       args: ["dev", "--port", "3001", "--hostname", "0.0.0.0"],
       options: {
-        cwd: "/workspace",
+        cwd: root,
         env: expect.objectContaining({
           CONTENT_VALIDATION_MODE: "local-development",
         }),
@@ -397,13 +408,14 @@ describe("validated development wrapper", () => {
   });
 
   it("completes validation before the runner starts and propagates a child signal", async () => {
+    const root = await createEmptyMediaWorkspace();
     const events: string[] = [];
     const runs: RecordedRun[] = [];
 
     const outcome = await runDev({
       argv: [],
       env: {},
-      cwd: "/workspace",
+      cwd: root,
       validate: createValidator("success", events),
       runner: createRunner({ type: "signal", signal: "SIGINT" }, events, runs),
       log: () => undefined,
@@ -568,6 +580,7 @@ describe("validated Next runner failure boundaries", () => {
       nextArgs: ["build"],
       mode: "preview",
       validate: createValidator("success"),
+      generateImages: async () => ({ imageCount: 0, derivativeCount: 0 }),
       runner,
       env: {},
       cwd: "/workspace",
@@ -589,6 +602,7 @@ describe("validated wrapper process integration", () => {
   it("validates a complete workspace and starts the real child runner with the resolved mode", async () => {
     const root = await createTrackedWorkspace();
     await writeContentModulesToWorkspace(root);
+    await writeWorkspaceFile(root, "src/content/media.ts", "export default [];\n");
     await writeFakeNextBinary(root);
     const recordPath = path.join(root, "fake-next-record.json");
     const logs: string[] = [];
@@ -622,6 +636,7 @@ describe("validated wrapper process integration", () => {
   it("propagates a non-zero fake Next exit code through the real runner", async () => {
     const root = await createTrackedWorkspace();
     await writeContentModulesToWorkspace(root);
+    await writeWorkspaceFile(root, "src/content/media.ts", "export default [];\n");
     await writeFakeNextBinary(root);
     const recordPath = path.join(root, "fake-next-record.json");
 
@@ -662,6 +677,7 @@ describe("validated wrapper process integration", () => {
   it("runs the actual build wrapper process end to end without a real Next build", async () => {
     const root = await createTrackedWorkspace();
     await writeContentModulesToWorkspace(root);
+    await writeWorkspaceFile(root, "src/content/media.ts", "export default [];\n");
     await writeFakeNextBinary(root);
     const recordPath = path.join(root, "fake-next-record.json");
 

@@ -80,6 +80,9 @@ out
 next-env.d.ts
 .vercel
 
+# Generated responsive image derivatives (rebuilt before Next.js starts)
+public/media/images/generated/
+
 # Lighthouse CI and Playwright artifacts
 .lighthouseci
 playwright-report
